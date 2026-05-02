@@ -7,6 +7,11 @@
 #include "isaaclab/envs/mdp/actions/joint_actions.h"
 #include "isaaclab/envs/mdp/terminations.h"
 
+namespace isaaclab::mdp
+{
+class ResidualLogger;
+}
+
 class State_RLBase : public FSMState
 {
 public:
@@ -58,6 +63,7 @@ public:
 
 private:
     std::unique_ptr<isaaclab::ManagerBasedRLEnv> env;
+    std::shared_ptr<isaaclab::mdp::ResidualLogger> residual_logger;
 
     std::thread policy_thread;
     bool policy_thread_running = false;

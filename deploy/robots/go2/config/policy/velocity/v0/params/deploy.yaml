@@ -1,21 +1,29 @@
-joint_ids_map: [3,4,5,0,1,2,9,10,11,6,7,8,]
+joint_ids_map: [3,4,5,0,1,2,9,10,11,6,7,8]
 step_dt: 0.02
 stiffness: [20, 20, 40, 20, 20, 40, 20, 20, 40, 20, 20, 40]
 damping:   [ 1,  1,  2,  1,  1,  2,  1,  1,  2,  1,  1,  2]
 default_joint_pos: [-0.1,0.9,-1.8, 0.1,0.9,-1.8, -0.1,0.9,-1.8, 0.1,0.9,-1.8]
+
+debug:
+  zero_action: false
+  force_command: null
+  print_every: 500
+  print_velocity_command: false
+  print_action: false
+  print_send_map: false
 
 commands:
   base_velocity:
     ranges:
       lin_vel_x: [-0.5, 1.0]
       lin_vel_y: [-0.5, 0.5]
-      ang_vel_z: [-1.0, 1.0]
+      ang_vel_z: [-0.5, 0.5]
       heading: null
 actions:
   JointPositionAction:
     clip: null
     joint_names: [.*]
-    scale: [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25]
+    scale: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
     offset: [-0.1,0.9,-1.8, 0.1,0.9,-1.8, -0.1,0.9,-1.8, 0.1,0.9,-1.8]
     joint_ids: null
 observations:
@@ -33,11 +41,6 @@ observations:
     params: {command_name: base_velocity}
     clip: null
     scale: [1.0, 1.0, 1.0]
-    history_length: 1
-  gait_phase:
-    params: {period: 0.6}
-    clip: null
-    scale: [1.0, 1.0]
     history_length: 1
   joint_pos_rel:
     params: {}

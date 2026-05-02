@@ -4,8 +4,11 @@
 #pragma once
 
 #include "onnxruntime_cxx_api.h"
+#include <cstring>
 #include <iostream>
 #include <mutex>
+#include <sstream>
+#include <stdexcept>
 
 namespace isaaclab
 {
@@ -78,6 +81,13 @@ public:
         {
             const std::string name_str(input_names[i]);
             auto& input_data = obs.at(name_str);
+            if (input_data.size() != static_cast<size_t>(input_sizes[i]))
+            {
+                std::ostringstream msg;
+                msg << "ONNX input '" << name_str << "' expects " << input_sizes[i]
+                    << " floats, got " << input_data.size() << ". Check deploy.yaml observation terms/order.";
+                throw std::runtime_error(msg.str());
+            }
             auto input_tensor = Ort::Value::CreateTensor<float>(memory_info, input_data.data(), input_sizes[i], input_shapes[i].data(), input_shapes[i].size());
             input_tensors.push_back(std::move(input_tensor));
         }
